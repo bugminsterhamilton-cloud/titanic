@@ -30,3 +30,21 @@ NEW: что добавлено в ноутбук
 - VIF для числовых признаков как проверка мультиколлинеарности
 
 NEW: после согласования можно удалить все строки, начинающиеся с `NEW:`
+
+NEW: текущий workflow по моделям
+- feature engineering вынесен в `src/features.py`
+- обучение и сравнение моделей лежит в `src/train.py`
+- baseline в ноутбуке:
+  - `from src.train import train_baseline`
+  - `model, metrics = train_baseline()`
+- leaderboard в ноутбуке:
+  - `from src.train import compare_models`
+  - `leaderboard = compare_models()`
+- тюнинг лучшей модели:
+  - `from src.train import tune_gradient_boosting`
+  - `best_model, tuning_results = tune_gradient_boosting()`
+- генерация сабмита:
+  - `from src.train import create_submission`
+  - `submission = create_submission()`
+- полный прогон из терминала:
+  - `python3 -m src.train`
